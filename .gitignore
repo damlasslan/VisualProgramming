@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+.ipynb_checkpoints/
+.env
+.streamlit/secrets.toml
+# Files created when the Week 11 examples run
+Week11-Files-CSV-JSON-and-SQLite/demo.csv
+Week11-Files-CSV-JSON-and-SQLite/demo.txt
+Week11-Files-CSV-JSON-and-SQLite/readings.csv
