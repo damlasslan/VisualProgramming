@@ -1,45 +1,38 @@
 # %%
 # D1: Delayed action. Fix the undefined operation so the intended result appears.
-# Load a library to use its functions.
-import tkinter as tk
-root = tk.Tk()
-root.title("AID204")
-label = tk.Label(root,text="Wait")
-label.pack()
+import tkinter as tk  # load Tkinter, Python's built-in GUI library, and call it tk
+root = tk.Tk()  # create the main window; root is the Python object for it
+root.title("AID204")  # text in the window's title bar
+label = tk.Label(root,text="Wait")  # a label that changes after a delay
+label.pack()  # place the label in the window
 undefined_operation()  # BUG: restore the intended operation
-# Start the event loop; close the window before running another example.
-root.mainloop()
+root.mainloop()  # start the event loop: the window stays open and reacts until you close it
 
 # %%
 # D2: Repeating timer. Fix the undefined operation so the intended result appears.
-# Load a library to use its functions.
-import tkinter as tk
-root = tk.Tk()
-root.title("AID204")
-count = 0
-label = tk.Label(root)
-label.pack()
-# Define a reusable function; the indented lines form its body.
-def tick():
-    global count
-    count += 1
-    label.config(text=count)
+import tkinter as tk  # load Tkinter, Python's built-in GUI library, and call it tk
+root = tk.Tk()  # create the main window; root is the Python object for it
+root.title("AID204")  # text in the window's title bar
+count = 0  # the counter shown in the label
+label = tk.Label(root)  # an empty label for showing results
+label.pack()  # place the label in the window
+def tick():  # the function that runs on every timer step
+    global count  # we change the count variable defined outside the function
+    count += 1  # add one to the counter
+    label.config(text=count)  # show the new count
     # Schedule a callback without blocking the interface.
-    root.after(1000,tick)
+    root.after(1000,tick)  # schedule the next tick in 1000 ms: this makes a repeating timer
 undefined_operation()  # BUG: restore the intended operation
-# Start the event loop; close the window before running another example.
-root.mainloop()
+root.mainloop()  # start the event loop: the window stays open and reacts until you close it
 
 # %%
 # D3: Cancel a timer. Fix the undefined operation so the intended result appears.
-# Load a library to use its functions.
-import tkinter as tk
-root = tk.Tk()
-root.title("AID204")
-label = tk.Label(root,text="Waiting")
-label.pack()
-job = root.after(5000,lambda: label.config(text="Done"))
+import tkinter as tk  # load Tkinter, Python's built-in GUI library, and call it tk
+root = tk.Tk()  # create the main window; root is the Python object for it
+root.title("AID204")  # text in the window's title bar
+label = tk.Label(root,text="Waiting")  # a label that will change after 5 seconds
+label.pack()  # place the label in the window
+job = root.after(5000,lambda: label.config(text="Done"))  # after() returns an id that we can use to cancel the timer
 undefined_operation()  # BUG: restore the intended operation
-# Start the event loop; close the window before running another example.
-root.mainloop()
+root.mainloop()  # start the event loop: the window stays open and reacts until you close it
 

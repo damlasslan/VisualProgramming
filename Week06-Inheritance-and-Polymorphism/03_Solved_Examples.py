@@ -1,46 +1,30 @@
 # %%
 # Abstract contract
-# Import a specific library component.
-from abc import ABC, abstractmethod
-# Define a class (a blueprint for objects).
-class Sensor(ABC):
-    @abstractmethod
-    # Define a reusable function; the indented lines form its body.
-    def read(self):
-        pass
-# Define a class (a blueprint for objects).
-class Demo(Sensor):
-    # Define a reusable function; the indented lines form its body.
-    def read(self):
-        # Send a result back to the caller.
-        return 25
-# Display the result in the terminal.
-print(Demo().read())
+from abc import ABC, abstractmethod  # load the tools for abstract base classes
+class Sensor(ABC):  # an abstract class: you cannot create objects from it directly
+    @abstractmethod  # mark the next method as abstract: every subclass must write its own version
+    def read(self):  # a method that returns a reading
+        pass  # an empty body: pass does nothing
+class Demo(Sensor):  # a concrete child class
+    def read(self):  # a method that returns a reading
+        return 25  # a fixed example reading
+print(Demo().read())  # Demo wrote read(), so it can be created and used
 
 # %%
 # Check an object type
-# Define a class (a blueprint for objects).
-class Sensor:
-    pass
-# Define a class (a blueprint for objects).
-class Demo(Sensor):
-    pass
-# Display the result in the terminal.
-print(isinstance(Demo(), Sensor))
+class Sensor:  # the parent (base) class
+    pass  # an empty body: pass does nothing
+class Demo(Sensor):  # a concrete child class
+    pass  # an empty body: pass does nothing
+print(isinstance(Demo(), Sensor))  # isinstance checks whether the object belongs to a class or its parents
 
 # %%
 # Use a property
-# Define a class (a blueprint for objects).
-class Sensor:
-    # Define a reusable function; the indented lines form its body.
-    def __init__(self, value):
-        # Store or access state belonging to this object.
-        self._value = value
-    @property
-    # Define a reusable function; the indented lines form its body.
-    def value(self):
-        # Send a result back to the caller.
-        return self._value
-# Display the result in the terminal.
-print(Sensor(25).value)
+class Sensor:  # the parent (base) class
+    def __init__(self, value):  # set up a new sensor with a value
+        self._value = value  # store the new value
+    @property  # lets the next method be read like an attribute, without ()
+    def value(self):  # the property's name
+        return self._value  # send back the stored value
+print(Sensor(25).value)  # no () needed because value is a property
 

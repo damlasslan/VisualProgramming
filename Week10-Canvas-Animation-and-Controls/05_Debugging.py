@@ -1,45 +1,36 @@
 # %%
 # D1: Animate a shape. Fix the undefined operation so the intended result appears.
-# Load a library to use its functions.
-import tkinter as tk
-root = tk.Tk()
-root.title("AID204")
-canvas = tk.Canvas(root,width=300,height=100)
-canvas.pack()
-item = canvas.create_oval(0,20,30,50)
-# Define a reusable function; the indented lines form its body.
-def tick():
-    canvas.move(item,3,0)
-    # Run the indented block only when the condition is true.
-    if canvas.coords(item)[0] > 300:
-        canvas.coords(item,0,20,30,50)
+import tkinter as tk  # load Tkinter, Python's built-in GUI library, and call it tk
+root = tk.Tk()  # create the main window; root is the Python object for it
+root.title("AID204")  # text in the window's title bar
+canvas = tk.Canvas(root,width=300,height=100)  # a wide drawing area for the animation
+canvas.pack()  # place the canvas in the window
+item = canvas.create_oval(0,20,30,50)  # a small circle at the left edge
+def tick():  # the function that runs on every timer step
+    canvas.move(item,3,0)  # move the circle 3 pixels to the right
+    if canvas.coords(item)[0] > 300:  # coords returns [x1, y1, x2, y2]; [0] is the left edge
+        canvas.coords(item,0,20,30,50)  # past the right edge: put the circle back at the start
     # Schedule a callback without blocking the interface.
-    root.after(50,tick)
+    root.after(50,tick)  # run tick again in 50 ms: about 20 frames per second
 undefined_operation()  # BUG: restore the intended operation
-# Start the event loop; close the window before running another example.
-root.mainloop()
+root.mainloop()  # start the event loop: the window stays open and reacts until you close it
 
 # %%
 # D2: Checkbox. Fix the undefined operation so the intended result appears.
-# Load a library to use its functions.
-import tkinter as tk
-root = tk.Tk()
-root.title("AID204")
-enabled = tk.BooleanVar(value=True)
+import tkinter as tk  # load Tkinter, Python's built-in GUI library, and call it tk
+root = tk.Tk()  # create the main window; root is the Python object for it
+root.title("AID204")  # text in the window's title bar
+enabled = tk.BooleanVar(value=True)  # a Tkinter variable that holds True or False
 undefined_operation()  # BUG: restore the intended operation
-# Start the event loop; close the window before running another example.
-root.mainloop()
+root.mainloop()  # start the event loop: the window stays open and reacts until you close it
 
 # %%
 # D3: Radio buttons. Fix the undefined operation so the intended result appears.
-# Load a library to use its functions.
-import tkinter as tk
-root = tk.Tk()
-root.title("AID204")
-unit = tk.StringVar(value="C")
-# Repeat the indented block for each item.
-for option in ["C","F"]:
+import tkinter as tk  # load Tkinter, Python's built-in GUI library, and call it tk
+root = tk.Tk()  # create the main window; root is the Python object for it
+root.title("AID204")  # text in the window's title bar
+unit = tk.StringVar(value="C")  # a Tkinter variable that holds text; starts as "C"
+for option in ["C","F"]:  # create one radio button for each option
     undefined_operation()  # BUG: restore the intended operation
-# Start the event loop; close the window before running another example.
-root.mainloop()
+root.mainloop()  # start the event loop: the window stays open and reacts until you close it
 

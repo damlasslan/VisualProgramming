@@ -1,26 +1,20 @@
 # %%
 # Repeat until condition changes
-count = 3
-# Repeat while the condition is true.
-while count > 0:
-    # Display the result in the terminal.
-    print(count)
-    count -= 1
+count = 3  # start counting down from 3
+while count > 0:  # repeat while count is above 0
+    print(count)  # print the current count
+    count -= 1  # decrease by one (same as count = count - 1)
 
 # %%
 # Combine conditions
-temperature = 32
-humidity = 80
-# Display the result in the terminal.
-print(temperature > 30 and humidity > 70)
+temperature = 32  # a temperature reading
+humidity = 80  # a humidity reading (%)
+print(temperature > 30 and humidity > 70)  # True only when both readings are high
 
 # %%
 # Skip a value
-# Repeat the indented block for each item.
-for i in range(5):
-    # Run the indented block only when the condition is true.
-    if i == 2:
-        continue
-    # Display the result in the terminal.
-    print(i)
+for i in range(5):  # i takes the values 0 to 4
+    if i == 2:  # == tests whether two values are equal
+        continue  # skip the rest of this round and go to the next i
+    print(i)  # print i (never reached when i is 2)
 

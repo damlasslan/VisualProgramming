@@ -1,56 +1,36 @@
 # %%
 # C1: Polymorphic calls. Complete the missing operation.
-# Define a class (a blueprint for objects).
-class Temperature:
-    # Define a reusable function; the indented lines form its body.
-    def unit(self):
-        # Send a result back to the caller.
-        return "C"
-# Define a class (a blueprint for objects).
-class Humidity:
-    # Define a reusable function; the indented lines form its body.
-    def unit(self):
-        # Send a result back to the caller.
-        return "%"
-# Repeat the indented block for each item.
-for sensor in [Temperature(), Humidity()]:
-    raise RuntimeError("TODO: replace this line with the correct operation")
+class Temperature:  # one kind of sensor
+    def unit(self):  # a method that returns the unit
+        return "C"  # the child's own answer replaces the parent's (override)
+class Humidity:  # another kind of sensor with the same method name
+    def unit(self):  # a method that returns the unit
+        return "%"  # humidity is measured in percent
+for sensor in [Temperature(), Humidity()]:  # a list with two different kinds of objects
+    raise RuntimeError("TODO: replace this line with the correct operation")  # placeholder: replace this line with your code
 
 # %%
 # C2: Encapsulate state by convention. Complete the missing operation.
-# Define a class (a blueprint for objects).
-class Sensor:
-    # Define a reusable function; the indented lines form its body.
-    def __init__(self):
-        # Store or access state belonging to this object.
-        self._value = 0
-    # Define a reusable function; the indented lines form its body.
-    def set_value(self, value):
-        # Store or access state belonging to this object.
-        self._value = value
-    # Define a reusable function; the indented lines form its body.
-    def read(self):
-        # Send a result back to the caller.
-        return self._value
-s = Sensor()
-s.set_value(25)
-raise RuntimeError("TODO: replace this line with the correct operation")
+class Sensor:  # the parent (base) class
+    def __init__(self):  # set up a new sensor
+        self._value = 0  # the underscore means: use the methods, do not touch this directly
+    def set_value(self, value):  # a method to change the hidden value
+        self._value = value  # store the new value
+    def read(self):  # a method that returns a reading
+        return self._value  # send back the stored value
+s = Sensor()  # create a sensor
+s.set_value(25)  # change the value through the method
+raise RuntimeError("TODO: replace this line with the correct operation")  # placeholder: replace this line with your code
 
 # %%
 # C3: Abstract contract. Complete the missing operation.
-# Import a specific library component.
-from abc import ABC, abstractmethod
-# Define a class (a blueprint for objects).
-class Sensor(ABC):
-    @abstractmethod
-    # Define a reusable function; the indented lines form its body.
-    def read(self):
-        pass
-# Define a class (a blueprint for objects).
-class Demo(Sensor):
-    # Define a reusable function; the indented lines form its body.
-    def read(self):
-        # Send a result back to the caller.
-        return 25
-raise RuntimeError("TODO: replace this line with the correct operation")
+from abc import ABC, abstractmethod  # load the tools for abstract base classes
+class Sensor(ABC):  # an abstract class: you cannot create objects from it directly
+    @abstractmethod  # mark the next method as abstract: every subclass must write its own version
+    def read(self):  # a method that returns a reading
+        pass  # an empty body: pass does nothing
+class Demo(Sensor):  # a concrete child class
+    def read(self):  # a method that returns a reading
+        return 25  # a fixed example reading
+raise RuntimeError("TODO: replace this line with the correct operation")  # placeholder: replace this line with your code
 

@@ -1,49 +1,30 @@
 # %%
 # Predict the output or visible behavior before running: Inherit a method
-# Define a class (a blueprint for objects).
-class Sensor:
-    # Define a reusable function; the indented lines form its body.
-    def read(self):
-        # Send a result back to the caller.
-        return 25
-# Define a class (a blueprint for objects).
-class TemperatureSensor(Sensor):
-    pass
-# Display the result in the terminal.
-print(TemperatureSensor().read())
+class Sensor:  # the parent (base) class
+    def read(self):  # a method that returns a reading
+        return 25  # a fixed example reading
+class TemperatureSensor(Sensor):  # a child class: it inherits everything from Sensor
+    pass  # an empty body: pass does nothing
+print(TemperatureSensor().read())  # call the method on a child object
 
 # %%
 # Predict the output or visible behavior before running: Override a method
-# Define a class (a blueprint for objects).
-class Sensor:
-    # Define a reusable function; the indented lines form its body.
-    def unit(self):
-        # Send a result back to the caller.
-        return "unknown"
-# Define a class (a blueprint for objects).
-class TemperatureSensor(Sensor):
-    # Define a reusable function; the indented lines form its body.
-    def unit(self):
-        # Send a result back to the caller.
-        return "C"
-# Display the result in the terminal.
-print(TemperatureSensor().unit())
+class Sensor:  # the parent (base) class
+    def unit(self):  # a method that returns the unit
+        return "unknown"  # the parent's general answer
+class TemperatureSensor(Sensor):  # a child class: it inherits everything from Sensor
+    def unit(self):  # a method that returns the unit
+        return "C"  # the child's own version
+print(TemperatureSensor().unit())  # call the method on a child object
 
 # %%
 # Predict the output or visible behavior before running: Initialize the parent
-# Define a class (a blueprint for objects).
-class Sensor:
-    # Define a reusable function; the indented lines form its body.
-    def __init__(self, name):
-        # Store or access state belonging to this object.
-        self.name = name
-# Define a class (a blueprint for objects).
-class TemperatureSensor(Sensor):
-    # Define a reusable function; the indented lines form its body.
-    def __init__(self, name):
-        super().__init__(name)
-        # Store or access state belonging to this object.
-        self.unit = "C"
-# Display the result in the terminal.
-print(TemperatureSensor("S1").name)
+class Sensor:  # the parent (base) class
+    def __init__(self, name):  # set up a new object with a name
+        self.name = name  # store the name
+class TemperatureSensor(Sensor):  # a child class: it inherits everything from Sensor
+    def __init__(self, name):  # set up a new object with a name
+        super().__init__(name)  # call the parent's __init__
+        self.unit = "C"  # then add data that only the child has
+print(TemperatureSensor("S1").name)  # print an attribute
 

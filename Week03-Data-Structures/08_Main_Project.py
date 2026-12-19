@@ -1,11 +1,8 @@
 # %%
 # Sensor monitoring project: Data Structures
-readings = []
-# Repeat the indented block for each item.
-for i in range(3):
-    readings.append(float(input("Temperature: ")))
-# Display the result in the terminal.
-print("Average:", sum(readings)/len(readings))
-# Display the result in the terminal.
-print("Maximum:", max(readings))
+readings = []  # start with an empty list
+for i in range(3):  # ask for three readings
+    readings.append(float(input("Temperature: ")))  # read a number and add it to the list
+print("Average:", sum(readings)/len(readings))  # average = sum / count
+print("Maximum:", max(readings))  # the largest reading
 
